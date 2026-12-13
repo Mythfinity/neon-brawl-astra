@@ -1,0 +1,20 @@
+{
+  "name": "neon-brawl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local 3-on-3 arcade fighter",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/server.js",
+    "build": "node tools/build.js",
+    "test": "node --test test/*.test.js",
+    "check:browser": "node test/browser.js"
+  },
+  "devDependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/russo-one": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0"
+  }
+}
