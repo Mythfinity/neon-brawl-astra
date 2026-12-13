@@ -57,7 +57,15 @@ The build produces `game.js` and a portable, single-file copy at `output/Neon-Br
 
 The published build consists of `index.html`, `game.css`, `game.js` and `assets/`. The [catalog entry](smashi.json) records the original prompt, model, timing and links. Smashi groups projects by the title requested in the prompt. Neon Brawl has its own characters, art and music.
 
-After building a clean checkout, use `shasum -a 256 -c smashi.sha256` to compare all 20 files against the published release.
+### December 13, 2026
+
+- [54cac2e](https://github.com/Mythfinity/neon-brawl-astra/commit/54cac2e) preserves the initial offline game.
+- [078397c](https://github.com/Mythfinity/neon-brawl-astra/commit/078397c) reproduces the hosted release. It includes the compressed artwork, keyboard and touch hints, reduced-motion changes and a game-specific sound preference.
+- Both **Source code** buttons on Smashi open this public repository. Adding the link left the playable files unchanged.
+
+To verify a clean checkout, run `npm ci`, `npm run build` and `shasum -a 256 -c smashi.sha256`. All 20 files should report `OK`. The portable HTML is a separate build output and is excluded from the manifest.
+
+The release passed 21 combat tests and complete Chrome matches with keyboard and emulated touch input. Firefox and WebKit passed launch, attack and pause checks. Physical phones and controllers remain untested.
 
 ## Verification
 
