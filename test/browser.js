@@ -31,6 +31,13 @@ const hp = async (page, side) =>
   Number(await page.locator('.health').nth(side).getAttribute('aria-valuenow'));
 const title = (page) => page.locator('#breakTitle').textContent();
 
+// The Fight banner is brief. Read it on animation frames to avoid missing it between polls.
+const waitForFight = page => page.waitForFunction(
+  () => document.querySelector('#banner').textContent === 'Fight!',
+  null,
+  { polling: 'raf', timeout: 5000 },
+);
+
 async function navigation() {
   const p = await launch(urls[0]);
   const key = (name) => p.keyboard.press(name);
@@ -61,7 +68,7 @@ async function navigation() {
   assert.equal(await p.locator('[data-slot="0"] b').textContent(), 'Ren');
   await shot(p, 'lineup');
   await p.click('#teamFight');
-  await p.waitForSelector('#banner:text-is("Fight!")');
+  await waitForFight(p);
   await key('Escape');
   assert.equal(await title(p), 'Paused');
   assert.equal(await p.locator('.name b').first().textContent(), 'Ren');
@@ -86,7 +93,7 @@ async function duel() {
   await p.click('#mode');
   assert.ok(!(await p.isVisible('#difficulty')));
   await p.click('#teamFight');
-  await p.waitForSelector('#banner:text-is("Fight!")');
+  await waitForFight(p);
   await p.waitForTimeout(500);
   assert.match(await p.locator('.name').nth(1).textContent(), /P2/);
   await shot(p, 'duel');
@@ -168,7 +175,7 @@ async function mobile() {
   });
   await shot(p, 'phone');
   await p.tap('#mainMenu [data-act="start"]');
-  await p.waitForSelector('#banner:text-is("Fight!")');
+  await waitForFight(p);
   await p.waitForTimeout(380);
   if (useWebKit) {
     await p.tap('[data-key="special"]');
@@ -235,7 +242,7 @@ async function gamepads() {
   assert.ok(await p.isVisible('#teamPanel'));
   await p.click('#mode');
   await p.click('#teamFight');
-  await p.waitForSelector('#banner:text-is("Fight!")');
+  await waitForFight(p);
   await button(1, 2);
   await p.waitForTimeout(1350);
   assert.ok((await hp(p, 0)) < 100);

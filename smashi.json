@@ -1,0 +1,15 @@
+{
+  "id": "neon-brawl-astra",
+  "title": "The King of Fighters",
+  "genre": "Fighting",
+  "summary": "Neon Brawl pits two teams of three original fighters against each other on a neon waterfront, with solo and local two-player modes.",
+  "prompt": "Create demo version of the King of fighters game.",
+  "model": "GPT-6.3 Astra",
+  "reasoningEffort": "Persistent",
+  "harness": "Codex",
+  "buildSeconds": 2124,
+  "builtAt": "2026-12-13T21:16:49Z",
+  "entry": "/arcade/neon-brawl-astra/",
+  "image": "/arcade/neon-brawl-astra/assets/cover.webp",
+  "sourceUrl": "https://github.com/Mythfinity/neon-brawl-astra"
+}

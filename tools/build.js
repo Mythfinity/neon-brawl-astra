@@ -3,6 +3,7 @@ import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { roster } from '../src/roster.js';
 
 await mkdir('assets/fonts', { recursive: true });
+await mkdir('assets/licenses', { recursive: true });
 await mkdir('output', { recursive: true });
 const fonts = { 'russo-one': 400, 'chakra-petch': 700, 'press-start-2p': 400 };
 for (const [family, weight] of Object.entries(fonts)) {
@@ -11,7 +12,7 @@ for (const [family, weight] of Object.entries(fonts)) {
     dir + '/files/' + family + '-latin-' + weight + '-normal.woff2',
     'assets/fonts/' + family + '.woff2',
   );
-  await copyFile(dir + '/LICENSE', 'assets/fonts/' + family + '.txt');
+  await copyFile(dir + '/LICENSE', 'assets/licenses/' + family + '.txt');
 }
 await build({ entryPoints: ['src/main.js'], bundle: true, outfile: 'game.js', target: 'es2020' });
 const dataURL = async (path, type) => 'data:' + type + ';base64,' + (await readFile(path)).toString('base64');
@@ -20,7 +21,7 @@ let css = await readFile('game.css', 'utf8');
 for (const family of Object.keys(fonts)) {
   const path = 'assets/fonts/' + family + '.woff2';
   css = css.replaceAll(path, await dataURL(path, 'font/woff2'));
-  const license = await readFile('assets/fonts/' + family + '.txt', 'utf8');
+  const license = await readFile('assets/licenses/' + family + '.txt', 'utf8');
   css += '\n/* ' + license + ' */\n';
 }
 const images = {};

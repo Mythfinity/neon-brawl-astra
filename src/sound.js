@@ -4,7 +4,7 @@ export class Sound {
   constructor() {
     this.on = true;
     try {
-      this.on = localStorage.getItem('nb-sound') !== 'off';
+      this.on = localStorage.getItem('neon-brawl-astra:sound') !== 'off';
     } catch {}
     this.playing = false;
   }
@@ -27,7 +27,7 @@ export class Sound {
     this.on = !this.on;
     this.unlock();
     try {
-      localStorage.setItem('nb-sound', this.on ? 'on' : 'off');
+      localStorage.setItem('neon-brawl-astra:sound', this.on ? 'on' : 'off');
     } catch {}
     if (this.ctx) {
       this.bus.gain.setTargetAtTime(this.on ? 0.42 : 0, this.ctx.currentTime, 0.015);

@@ -1,10 +1,14 @@
 # Neon Brawl
 
-An original, single-stage 3-on-3 arcade fighter for the browser. Six fighters share a waterfront arena. Play the CPU on Easy, Normal or Hard, or play another person locally.
+[Play on Smashi Arcade](https://smashi.app/arcade/neon-brawl-astra/) · [Build details](https://smashi.app/games/the-king-of-fighters/neon-brawl-astra/)
+
+[![Neon Brawl — two fighters facing off on the waterfront](assets/cover.webp)](https://smashi.app/arcade/neon-brawl-astra/)
+
+An original 3-on-3 arcade fighter for the browser. Pick a team from six fighters and face the CPU on Easy, Normal or Hard, or play another person locally.
 
 ## Play
 
-Open `output/Neon-Brawl.html` in a browser. That file can be copied on its own. In a source checkout, `index.html` also works offline alongside `game.css`, `game.js` and `assets/`.
+To play offline, download and extract the [source ZIP](https://github.com/Mythfinity/neon-brawl-astra/archive/refs/heads/main.zip) and open `index.html` in your browser. The game runs directly from the folder without installing anything.
 
 **Start Fight** launches the default match. **Team Select** lets you change the opponent mode, difficulty and order. Pick two portraits to swap them, including across teams. The fighter numbered 1 goes first. Choose **2 Players** to share a keyboard or use two standard gamepads. The on-screen touch controls drive Player 1.
 
@@ -33,7 +37,7 @@ On a touchscreen, use the arrows, P, K, lightning bolt and shield. Landscape giv
 
 ## Development
 
-There is no backend or online matchmaking. Only the sound preference is stored locally. Install Node.js and npm for development. The game itself has no runtime package dependencies.
+Install Node.js and npm for development. The game has no backend or runtime dependencies. It saves only the sound preference in browser storage.
 
 ```sh
 npm ci
@@ -41,13 +45,19 @@ npm run build
 npm start
 ```
 
-The build produces `game.js` and the self-contained HTML. The local server rebuilds on start and serves the project at http://127.0.0.1:4188. After source edits, rebuild and reload.
+The build produces `game.js` and a portable, single-file copy at `output/Neon-Brawl.html`. The local server rebuilds on start and serves the project at [localhost](http://127.0.0.1:4188). After source edits, rebuild and reload.
 
 - `src/match.js` advances the simulation at 60 ticks per second. It controls AI, attack windows, collision, hit stop and round transitions.
 - `src/roster.js` and `src/frames.js` define fighter stats, sprite bounds and ground anchors.
 - `src/scene.js` draws the stage, fighters, impacts, energy attacks and reflections.
 - `src/input.js`, `src/gamepads.js`, `src/main.js` and `src/sound.js` handle controls, menus, HUD and synthesized audio.
-- [Art prompts](ART.md) document the built-in ImageGen artwork in `assets/`. The fonts are Russo One, Chakra Petch and Press Start 2P. The OFL licenses are included in `assets/fonts/` and embedded in the portable file.
+- [Art prompts](ART.md) document the ImageGen artwork in `assets/`. The fonts are Russo One, Chakra Petch and Press Start 2P. Their [OFL licenses](assets/licenses/) are also embedded in the portable file.
+
+## Smashi release
+
+The published build consists of `index.html`, `game.css`, `game.js` and `assets/`. The [catalog entry](smashi.json) records the original prompt, model, timing and links. Smashi groups projects by the title requested in the prompt. Neon Brawl has its own characters, art and music.
+
+After building a clean checkout, use `shasum -a 256 -c smashi.sha256` to compare all 20 files against the published release.
 
 ## Verification
 

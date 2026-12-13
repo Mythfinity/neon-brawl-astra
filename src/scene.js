@@ -89,7 +89,7 @@ function character(c, floor, f, scale, menu = false) {
     }
   }
   sprite(c, f.id, f.pose, x, y, f.dir, scale);
-  if (f.flash > 4) {
+  if (f.flash > 4 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     c.save();
     c.globalCompositeOperation = 'lighter';
     c.globalAlpha = 0.58;
@@ -211,6 +211,7 @@ export class Scene {
       this.particles.length = 0;
       this.shake = 0;
     }
+    if (this.reduced) return;
     if (type === 'ko') this.shake = 13;
     if (!data) return;
     if (type === 'jump' || type === 'dust') {

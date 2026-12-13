@@ -385,3 +385,23 @@ kbd svg {width:1.06em;height:1.06em;stroke-width:3}
   .superCut {top:30%}
   .superCut:not([hidden])+.message {top:calc(30% + 1.65em)}
 }
+
+#touchHint { display:none }
+.hints {gap:clamp(10px,2.1vw,36px);font-size:clamp(11px,min(1.7vh,1.9vw),21px)}
+@media(max-width:670px) { .hints {font-size:10px;gap:12px;letter-spacing:0} }
+@media(pointer:coarse),(max-aspect-ratio:.91) {
+  #touchHint {display:flex;bottom:max(2.5dvh,env(safe-area-inset-bottom));font-size:clamp(9px,2.48vw,12px);letter-spacing:.015em}
+  #touchHint span {gap:.04em}
+}
+@media(min-aspect-ratio:.911) and (max-height:430px) {
+  #touchHint {font-size:10px;bottom:2.2dvh}
+}
+@media(min-aspect-ratio:.911) and (max-height:363px) {
+  #mainMenu {top:41%;--btnH:clamp(37px,12.5dvh,44px);--gap:8px}
+  h1 {top:2.4%;width:min(70dvh,43vw)}
+  #touchHint {font-size:9px;bottom:2.5dvh}
+}
+@media(max-aspect-ratio:.91) and (max-height:540px) {
+  #mainMenu {top:61%;--gap:7px;--btnH:42px}
+  #touchHint {font-size:9px;bottom:2dvh}
+}
